@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #f4f4f0;
+}
+
+/* ── Page flip animation ─────────────────────────────────── */
+.flip-container {
+  perspective: 1200px;
+}
+
+.flip-enter {
+  animation: flipIn 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.flip-exit {
+  animation: flipOut 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes flipOut {
+  0%   { transform: rotateX(0deg);   opacity: 1; }
+  100% { transform: rotateX(-90deg); opacity: 0; }
+}
+
+@keyframes flipIn {
+  0%   { transform: rotateX(90deg);  opacity: 0; }
+  100% { transform: rotateX(0deg);   opacity: 1; }
+}
+
+/* ── Day cell interactions ───────────────────────────────── */
+.day-cell {
+  transition: background 0.12s ease, transform 0.08s ease;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.day-cell:hover:not(.is-selected):not(.is-in-range) {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.day-cell:active {
+  transform: scale(0.88);
+}
+
+/* ── Notes scrollbar ─────────────────────────────────────── */
+.notes-list::-webkit-scrollbar       { width: 4px; }
+.notes-list::-webkit-scrollbar-track { background: transparent; }
+.notes-list::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+
+/* ── Textarea focus ring ─────────────────────────────────── */
+.notes-textarea:focus {
+  outline: none;
+  border-color: var(--theme-via);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-via) 20%, transparent);
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .cal-body {
+    grid-template-columns: 1fr !important;
+  }
+  .notes-panel {
+    border-left: none !important;
+    border-top: 1px solid #e5e7eb !important;
+  }
+  .cal-hero {
+    height: 160px !important;
+  }
+  .hero-month-title {
+    font-size: 22px !important;
+  }
+}
